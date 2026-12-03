@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "asim-ran"
+version = "0.1.0.dev0"
+description = "RAN stack running against the aodt DT server (CIR -> local CFR -> BECtrl)"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy",
+    "pyyaml",
+    "pyarrow",
+    # cupy: provided by the GPU container image (not pinned here)
+    # dt_client: installed from the pinned aerial-omniverse-digital-twin source SHA
+]
+
+[project.optional-dependencies]
+test = ["pytest"]
+
+# Repo layout keeps the library flat under src/.  Installed import name
+# mirrors the checkout ("src") for now so that repo-root execution
+# (python main.py) and installed execution behave identically.
+# TODO: revisit the installed package name at packaging review.
+[tool.setuptools]
+packages = ["src", "src.config"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

@@ -1,0 +1,154 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+# Generated snapshot — do not edit.  Output of examples/basic_1ru_1ue/scenario.py
+# through the aodt_client config builder; tests use it only when the builder is
+# not importable.  Regenerate with:
+#   PYTHONPATH=build/aodt_client/pysite python3 examples/basic_1ru_1ue/scenario.py > tests/assets/scenario_1ru_1ue.yml
+# (keep these header lines) — test_snapshot_matches_scenario_script checks it.
+db:
+  db_author: aerial
+  db_host: clickhouse
+  db_port: 9000
+  opt_in_tables:
+  - cirs
+  opt_in_tables_options:
+    raypaths: full
+  parquet_export:
+    compression: zstd
+    iceberg:
+      catalog_name: default
+      catalog_type: rest
+      catalog_uri: http://nessie:19120/iceberg
+      nessie_ref: main
+    max_workers: 2
+    s3_configs:
+    - access_key: aodtadmin
+      bucket: aerial-data
+      endpoint_url: http://local-s3:9000
+      nodes:
+      - node1
+      provider: s3compatible
+      region: us-east-1
+      secret_key: aodtadmin
+      use_ssl: false
+    timesteps_per_file: 100
+    verify_exports: true
+  s3_config:
+    access_key: aodtadmin
+    bucket: aerial-data
+    endpoint_url: http://local-s3:9000
+    provider: s3compatible
+    region: us-east-1
+    secret_key: aodtadmin
+  sim_id: ran_basic_1ru_1ue
+gis:
+  scene:
+    scene_url: test_data/maps/tokyo
+  vegetation:
+    active: false
+    geojson: []
+sim:
+  Materials:
+    default: test_data/assets/materials.json
+  Panels:
+    add:
+    - id: 1
+    - id: 2
+    default: test_data/assets/panel.json
+    update:
+    - attributes:
+        antenna_names:
+        - infinitesimal_dipole
+        antenna_roll_angle_first_polz_degree: -45.0
+        antenna_roll_angle_second_polz_degree: 45.0
+        antenna_spacing_horz_mm: 41.63784138888889
+        antenna_spacing_vert_mm: 41.63784138888889
+        dual_polarized: true
+        num_loc_antenna_horz: 1
+        num_loc_antenna_vert: 2
+        reference_freq_mhz: 3600.0
+      ids:
+      - 1
+    - attributes:
+        antenna_names:
+        - threeGPP_38901
+        antenna_roll_angle_first_polz_degree: 0.0
+        antenna_roll_angle_second_polz_degree: 90.0
+        antenna_spacing_horz_mm: 41.63784138888889
+        antenna_spacing_vert_mm: 41.63784138888889
+        dual_polarized: true
+        num_loc_antenna_horz: 2
+        num_loc_antenna_vert: 1
+        reference_freq_mhz: 3600.0
+      ids:
+      - 2
+  RUs:
+    add:
+    - id: 1
+      position:
+        pos:
+          lat: 35.66350010610868
+          lon: 139.74530874157455
+    default: test_data/assets/gnb.json
+    update:
+    - attributes:
+        aerial_gnb_carrier_freq: 3600.0
+        aerial_gnb_fft_size: 4096
+        aerial_gnb_height: 2.5
+        aerial_gnb_mech_azimuth: 0.0
+        aerial_gnb_mech_tilt: 0.0
+        aerial_gnb_panel_type: 2
+        aerial_gnb_radiated_power: 43.0
+        aerial_gnb_subcarrier_spacing: 30.0
+      ids:
+      - 1
+  Scatterers:
+    default: test_data/assets/car_small.json
+  Scenario:
+    default: test_data/assets/scenario.json
+    update:
+    - attributes:
+        sim_batches: 1
+        sim_duration: 0.0
+        sim_em_diffuse_type: 1
+        sim_em_fast_mode: true
+        sim_em_interactions: 5
+        sim_em_max_num_paths_per_ant_pair: 1024
+        sim_em_max_num_transmissions: 10
+        sim_em_rays: 500
+        sim_em_sphere_radius: 2.0
+        sim_em_truncation_scope: 1
+        sim_em_vram_budget_bytes: 0
+        sim_em_write_truncation_receipts: true
+        sim_enable_wideband: true
+        sim_gnb_panel_type: 2
+        sim_interval: 0.0
+        sim_is_seeded: true
+        sim_samples_per_slot: 1
+        sim_seed: 42
+        sim_simulation_mode: 1
+        sim_slots_per_batch: 1
+        sim_ue_panel_type: 1
+  UEs:
+    add:
+    - id: 1
+      waypoints:
+      - azimuth_offset: 0.0
+        pause_duration: 0.0
+        pos:
+          lat: 35.66376818087683
+          lon: 139.7459968717682
+        speed: 0.0
+    default: test_data/assets/ue.json
+    update:
+    - attributes:
+        aerial_ue_initial_mech_azimuth: 0.0
+        aerial_ue_manual: true
+        aerial_ue_mech_tilt: 0.0
+        aerial_ue_panel_type: 1
+        aerial_ue_radiated_power: 26.0
+      ids:
+      - 1
+  VegetationMaterials:
+    default: test_data/assets/vegetation_materials.json
+

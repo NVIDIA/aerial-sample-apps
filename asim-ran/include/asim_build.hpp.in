@@ -1,0 +1,20 @@
+// SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+// SPDX-License-Identifier: Apache-2.0
+#pragma once
+
+namespace aerialsim {
+// Define build related directories for testing
+#define ASIM_ROOT_DIR "@PROJECT_SOURCE_DIR@"
+
+#define ASIM_BE_TEST_DIR "@PROJECT_BINARY_DIR@/tests/BE"
+
+// macros to turn on differnet level of BE logging
+// #define DEBUG_BE
+// #define DEBUG_BE_DETAIL
+// #define DEBUG_BE_TVS
+
+#cmakedefine01 ENABLE_CQI_CALC_BY_PERIODIC_CFR
+
+#cmakedefine AERIALSIM_NVTX_ON
+
+} // namespace aerialsim

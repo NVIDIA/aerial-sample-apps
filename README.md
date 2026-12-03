@@ -9,6 +9,11 @@ A collection of example applications and reference implementations for the [NVID
   [NVIDIA Aerial Testbed](https://docs.nvidia.com/aerial/testbed/latest/index.html).
 - **[ocudu-aerial/](ocudu-aerial/)**: Split-6 reference stack for OCUDU and
   NVIDIA Aerial.
+- **[asim-ran/](asim-ran/)**: An example AODT application running a 5G RAN
+  simulation on the GPU, with channel emulation, L2 scheduling, and L1 PHY
+  emulation.
+- **[asim-mc/](asim-mc/)**: Mutual coupling modeling for wire-antenna arrays,
+  used by AODT.
 
 Additional sample applications targeting other parts of the AI Aerial platform will be added in future releases.
 
@@ -24,6 +29,7 @@ The following AI Aerial™ software is available as open source:
 - [NVIDIA Aerial™ CUDA-Accelerated RAN](https://github.com/NVIDIA/aerial-cuda-accelerated-ran)
 - [NVIDIA Aerial™ Omniverse Digital Twin (client)](https://github.com/NVIDIA/aerial-omniverse-digital-twin)
 - [NVIDIA Aerial™ Framework](https://github.com/NVIDIA/aerial-framework)
+- [NVIDIA Aerial™ ISAC SDK](https://github.com/NVIDIA/aerial-isac-sdk)
 
 Visit the [NVIDIA 6G Developer Program](https://developer.nvidia.com/6g-program) for software releases, 6G events and technical training for AI Aerial™.
 
@@ -33,6 +39,8 @@ Each subdirectory is a project in its own right, with its own license:
 
 - **[dapps/](dapps/)**: Apache License 2.0, see [`dapps/LICENSE`](dapps/LICENSE).
 - **[ocudu-aerial/](ocudu-aerial/)**: Apache License 2.0, see [`ocudu-aerial/LICENSE`](ocudu-aerial/LICENSE). Third-party components are listed in [`ocudu-aerial/NOTICE`](ocudu-aerial/NOTICE).
+- **[asim-ran/](asim-ran/)**: Apache License 2.0, see [`asim-ran/LICENSE`](asim-ran/LICENSE).
+- **[asim-mc/](asim-mc/)**: Apache License 2.0, see [`asim-mc/LICENSE`](asim-mc/LICENSE).
 
 ## Contributing
 

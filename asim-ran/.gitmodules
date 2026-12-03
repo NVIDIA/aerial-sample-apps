@@ -1,0 +1,12 @@
+[submodule "external/MatX"]
+	path = external/MatX
+	url = https://github.com/NVIDIA/MatX.git
+[submodule "external/hdf5"]
+	path = external/hdf5
+	url = https://github.com/HDFGroup/hdf5.git
+[submodule "external/aerial-cuda-accelerated-ran"]
+	path = external/aerial-cuda-accelerated-ran
+	url = https://github.com/NVIDIA/aerial-cuda-accelerated-ran.git
+[submodule "external/aerial-omniverse-digital-twin"]
+	path = external/aerial-omniverse-digital-twin
+	url = https://github.com/NVIDIA/aerial-omniverse-digital-twin.git

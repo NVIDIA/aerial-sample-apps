@@ -1,0 +1,62 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+---
+enableCfoCorrection : 0
+enableToEstimation : 0
+enablePuschTdi : 1
+enableDftSOfdm : 0
+enableMassiveMIMO : 1
+ldpcEarlyTermination : 0
+ldpcUseHalf : 1
+ldpcAlgoIndex : 0
+# LDPC decoder flags bitmap
+# Default operation flag                                0x00
+# Use early termination (currently unsupported)         0x01
+# Decode choose throughput                              0x02
+# Write soft output values following the last iteration 0x04
+ldpcFlags : 2
+# PUSCH LDPC Kernel launch options
+# 1 : driver API is used to launch the LDPC decoder kernel on a single stream. Note: requires CUDA 11.0 or higher
+# 2 : LDPC kernel launch will run on multiple-stream via internal PUSCH stream-pool
+# 3 : LDPC kernel launches will occur in a single stream, and each transport block will be
+#     processed via a separate kernel launch. In general, this may result in using fewer
+#     GPU resources, but may increase latency
+# 4 : inputs that have certain conditions will result in an LDPC decoder kernel
+#     launch in the same stream as other components. (For this to occur, there must
+#     be fewer than CUPHY_LDPC_DECODE_DESC_MAX_TB transport blocks, and all transport
+#     blocks must have the same LDPC configuration.) Only used when
+#     option 3 is NOT selected
+ldpcKernelLaunch : 1
+# ldpcMaxNumItrAlgo options are
+# 0 : LDPC_MAX_NUM_ITR_ALGO_TYPE_FIXED
+# 1 : LDPC_MAX_NUM_ITR_ALGO_TYPE_LUT
+ldpcMaxNumItrAlgo : 0
+fixedMaxNumLdpcItrs : 10
+ldpcClampValue : 128
+polarDcdrListSz : 8
+# chEstAlgo options are
+# 0 : PUSCH_CH_EST_ALGO_TYPE_LEGACY_MMSE
+# 1 : PUSCH_CH_EST_ALGO_TYPE_MULTISTAGE_MMSE_WITH_DELAY_EST
+# 2 : PUSCH_CH_EST_ALGO_TYPE_RKHS
+# 3 : PUSCH_CH_EST_ALGO_TYPE_LS_ONLY
+chEstAlgo : 1
+# eqCoeffAlgo options are
+# 0 : PUSCH_EQ_ALGO_TYPE_RZF
+# 1 : PUSCH_EQ_ALGO_TYPE_NOISE_DIAG_MMSE
+# 2 : PUSCH_EQ_ALGO_TYPE_MMSE_IRC
+# 3 : PUSCH_EQ_ALGO_TYPE_MMSE_IRC_SHRINK_RBLW
+# 4 : PUSCH_EQ_ALGO_TYPE_MMSE_IRC_SHRINK_OAS
+eqCoeffAlgo : 3
+enablePerPrgChEst : 0
+enableRssiMeasurement : 1
+enableSinrMeasurement : 1
+stream_priority : 0
+nMaxCellsPerSlot : 1
+nMaxTbs : 0
+nMaxCbsPerTb : 0
+nMaxTotCbs : 0
+nMaxRx : 16
+nMaxPrb : 273
+enableDeviceGraphLaunch : 0
+earlyHarqProcNodePriority : 0
+chEstDuration : 2

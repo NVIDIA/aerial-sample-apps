@@ -4,3 +4,15 @@
 [submodule "ocudu-aerial/ocudu"]
 	path = ocudu-aerial/ocudu
 	url = https://gitlab.com/ocudu/ocudu.git
+[submodule "asim-ran/external/MatX"]
+	path = asim-ran/external/MatX
+	url = https://github.com/NVIDIA/MatX.git
+[submodule "asim-ran/external/hdf5"]
+	path = asim-ran/external/hdf5
+	url = https://github.com/HDFGroup/hdf5.git
+[submodule "asim-ran/external/aerial-cuda-accelerated-ran"]
+	path = asim-ran/external/aerial-cuda-accelerated-ran
+	url = https://github.com/NVIDIA/aerial-cuda-accelerated-ran.git
+[submodule "asim-ran/external/aerial-omniverse-digital-twin"]
+	path = asim-ran/external/aerial-omniverse-digital-twin
+	url = https://github.com/NVIDIA/aerial-omniverse-digital-twin.git
